@@ -1,0 +1,2 @@
+first-blood has been deployed.
+Point your CTFd custom webhook URL to the exposed endpoint and enable "First Blood Events".

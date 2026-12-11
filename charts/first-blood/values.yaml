@@ -1,0 +1,74 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/havce/first-blood
+  pullPolicy: IfNotPresent
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: first-blood.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+config:
+  ctfdBaseUrl: ""
+  listenAddr: ":8080"
+  webhookMaxAge: "5m"
+  discordUsername: "First Blood"
+  discordAvatarUrl: ""
+  logLevel: "info"
+
+secrets:
+  # Set existingSecret to use a pre-created Secret containing:
+  # WEBHOOK_SECRET, CTFD_API_TOKEN, DISCORD_WEBHOOK_URL
+  existingSecret: ""
+  webhookSecret: ""
+  ctfdApiToken: ""
+  discordWebhookUrl: ""
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

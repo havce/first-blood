@@ -1,0 +1,10 @@
+apiVersion: v2
+name: first-blood
+description: CTFd First Blood webhook relay to Discord
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+sources:
+  - https://github.com/havce/first-blood
+annotations:
+  org.opencontainers.image.source: https://github.com/havce/first-blood
